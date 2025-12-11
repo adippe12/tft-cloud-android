@@ -1,0 +1,14 @@
+version: "3"
+services:
+  android:
+    image: budtmo/docker-android:emulator_11.0
+    privileged: true
+    ports:
+      - "6080:6080"  # Porta per il web access
+      - "5554:5554"
+      - "5555:5555"
+    environment:
+      - DEVICE=Samsung Galaxy S10  # Fingiamo di essere un S10
+      - EMULATOR_ARGS=-no-window -gpu swiftshader_indirect # Usa la CPU per la grafica
+    devices:
+      - "/dev/kvm" # Abilita la virtualizzazione (essenziale)
